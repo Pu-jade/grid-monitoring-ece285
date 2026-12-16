@@ -1,0 +1,10 @@
+numpy>=1.26,<2.5
+pandas>=2.2,<3
+scipy>=1.13
+torch>=2.6
+scikit-learn>=1.5
+threadpoolctl>=3.5
+numba>=0.61
+networkx>=3.3
+pandapower==3.5.6
+simbench==1.6.3
