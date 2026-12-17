@@ -1,6 +1,9 @@
 # Distribution grid alarms with limited meter queries
 
-[Read the revised eight-page report (PDF)](ECE285_GridMonitoring_revised_8page.pdf) · Updated after grading
+Both reports were revised after grading and share the same first eight pages.
+
+- [Revised report · 8 pages (PDF)](ECE285_GridMonitoring_revised_8page.pdf) — The training objective and alarm policy appear on page 3. Pages 4–5 distinguish the evaluation cohorts and page 7 covers the second grid.
+- [Extended report · 18 pages (PDF)](ECE285_GridMonitoring_extended_18page.pdf) — The ten appendices include results by path and fit (p. 11), reproduction instructions (p. 13), episode detection (p. 15), step and ramp tests (p. 17) and generator limits (p. 18).
 
 ECE 285 course project. When reporting gaps are more likely at high load, which meters should an operator query before deciding whether to raise an alarm?
 
@@ -74,3 +77,7 @@ python src/evaluate.py --grid capped --path 74011 --seed 17
 ```
 
 The uncapped mask seeds are 63001–63003. The capped replay uses the same semi-urban fit. New runs go to `runs/`. The published records stay in `results/`. Training from scratch can vary across library versions and hardware.
+
+## Why Table 2 has two MLP rows at the same clipping threshold
+
+Two archived evaluations used the same physical load path but different outage seeds. For the unstarred MLP row with a clipping threshold of 24, `results/mlp24_fixed.csv.gz` holds the outage seed at 17 across all three fits (free-query loss 0.381). For the starred row, `results/original.csv.gz` matches the outage seed to each fit (0.338). Use the fixed mask to compare clipping thresholds. Neither MLP run enters the primary diffusion hybrid comparison.

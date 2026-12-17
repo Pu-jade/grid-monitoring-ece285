@@ -42,11 +42,28 @@ def compare(title, records, model="Diffusion", base="P-boot"):
     return np.array([diff.mean(), lo, hi])
 
 
+def check_mlp_masks(original):
+    """Pair the two exploratory MLP runs by fit, hour and physical state."""
+    fixed = read("mlp24_fixed").query("mechanism == 'mnar'")
+    varied = original.query("model == 'MLP-24'")
+    keys = ["seed", "hour", "truth_unsafe"]
+    assert fixed.mask_seed.eq(17).all() and len(fixed) == len(varied) == 5184
+    paired = fixed.merge(varied, on=keys, suffixes=("_fixed", "_varied"), validate="1:1")
+    assert len(paired) == len(fixed)
+    common = paired.query("seed == 17")
+    assert len(common) == 1728 and common.free_action_fixed.equals(common.free_action_varied)
+    a = loss(paired.truth_unsafe, paired.free_action_fixed).mean()
+    b = loss(paired.truth_unsafe, paired.free_action_varied).mean()
+    np.testing.assert_allclose(np.round([a, b], 3), [0.381, 0.338])
+    print(f"Original MLP (clip 24)  fixed mask {a:.4f}   mask by fit {b:.4f}")
+
+
 def main():
     original = read("original").query("mechanism == 'mnar'").rename(columns={"bank": "model"})
     assert original.groupby("hour").truth_unsafe.first().sum() == 192
     original["loss"] = loss(original.truth_unsafe, original.free_action)
     compare("Original urban", original, "Hybrid", "CSDI-MNAR")
+    check_mlp_masks(original)
     first = read("first_replication")
     first["loss"] = loss(first.unsafe, first.action)
     assert first.groupby(["trajectory", "hour"]).unsafe.first().sum() == 858
