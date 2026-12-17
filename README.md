@@ -1,5 +1,7 @@
 # Distribution grid alarms with limited meter queries
 
+[Read the revised eight-page report (PDF)](ECE285_GridMonitoring_revised_8page.pdf) · Updated after grading
+
 ECE 285 course project. When reporting gaps are more likely at high load, which meters should an operator query before deciding whether to raise an alarm?
 
 On three simulated urban paths, the diffusion hybrid reduced mean hourly alarm loss from **0.4416 to 0.3402** with up to two free queries. The paired difference was **−0.1013** (95% block interval **[−0.1268, −0.0744]**). This comparison uses large, simulated feeder stress. On the second grid, the interval includes zero after capping generation.
